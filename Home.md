@@ -2,7 +2,7 @@ for external mods that want to register UUI buttons please look at the example m
 this should be done in `LoadingExtension.OnLevelLoaded()` to make sure Unified UI is initialized.
 it would be WRONG to register the UUI button in `LoadingManger.m_levelLoaded` because that is too early.
 example code:
-```
+```cs
 using UnifiedUI.Helpers;
 sprites =  UserMod.instance.GetFullPath("Resources", "sprites.png"); // returns Path/To/Mod/Resaources/sprites.png
 var button = UUIHelpers.RegisterToolButton(
