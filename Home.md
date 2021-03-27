@@ -1,7 +1,10 @@
-for external mods that want to register UUI buttons please look at the example mod.
-this should be done in `LoadingExtension.OnLevelLoaded()` to make sure Unified UI is initialized.
-it would be WRONG to register the UUI button in `LoadingManger.m_levelLoaded` because that is too early.
-example code:
+for external mods that want to register UUI buttons please look at the example mod: 
+https://github.com/kianzarrin/UnifiedUI/blob/master/ExampleMod/ExampleMod.cs#L79.
+
+please contact me on discord to ask about your specific use case.
+
+# Register tool button:
+
 ```cs
 using UnifiedUI.Helpers;
 sprites =  UserMod.instance.GetFullPath("Resources", "sprites.png"); // returns Path/To/Mod/Resaources/sprites.png
@@ -10,10 +13,20 @@ var button = UUIHelpers.RegisterToolButton(
 	groupName: null, // default group
 	tooltip: "some tooltip",
 	spritefile: sprites,
-	tool: mytool);
+	tool: mytool,
+        activationKey: ActivationHotKey,
+        avtiveKeys: new Dectionary<SavedInputKey,bool>() {InModHotKey, true} );
+```
+#### How hotkeys work in the example above:
+- pressing the ActivationHotkey enables your mod.
+- if your tool is active, UUI will prevent other mods from using their `activationKey` if it collides with your `InModHotKey`
 
-// or use this code:
 
+
+
+# Register Custom button:
+
+```
 var customButton = UUIHelpers.RegisterToolButton(
 	name: "MyModButton",
 	groupName: null, // default group
@@ -25,3 +38,25 @@ var customButton = UUIHelpers.RegisterToolButton(
 MyWindow.Start() => customButton.IsActive = true;
 MyWindow.OnDestroy() => customButton.IsActive = false;
 ```
+
+# Register hotkeys:
+
+If you do not wish to register button and only wish to register hotkeys.
+```
+Dictionary<SavedInputKey, bool> activeKeys = new Dictionary<SavedInputKey, bool>(){
+    {hotkey1,false}, // must be manually set to true when hotkey is active to prevent other mods from using this.
+    {hotkey2,false}, // must be manually set to true when hotkey is active to prevent other mods from using this.
+}
+RegisterHotkeys(
+            onToggle: ToggleMod,  
+            activationKey = new SavedInputKey(...), 
+            activeKeys = dict) {
+            if (!IsUUIEnabled()) return;
+            var Register = CreateDelegate<RegisterHotkeysHandler>(GetUUI(), "Register");
+            Register(
+                onToggle: onToggle,
+                activationKey: activationKey, // pressing the hotkey triggers on toggle (if there is not collision with another mod
+                activeKeys: activeKeys); // does nothing but prevent other mods from triggering the activation hotkey. 
+        }
+```
+
