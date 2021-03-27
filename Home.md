@@ -15,19 +15,17 @@ var button = UUIHelpers.RegisterToolButton(
 	spritefile: sprites,
 	tool: mytool,
         activationKey: ActivationHotKey,
-        avtiveKeys: new Dectionary<SavedInputKey,bool>() {InModHotKey, true} );
+        avtiveKeys: new Dectionary<SavedInputKey,bool>() {InModHotKey, null} );
 ```
 #### How hotkeys work in the example above:
 - pressing the ActivationHotkey enables your mod.
 - if your tool is active, UUI will prevent other mods from using their `activationKey` if it collides with your `InModHotKey`
 
 
-
-
 # Register Custom button:
 
 ```
-var customButton = UUIHelpers.RegisterToolButton(
+var customButton = UUIHelpers.RegisterCustomButton(
 	name: "MyModButton",
 	groupName: null, // default group
 	tooltip: "some tooltip",
