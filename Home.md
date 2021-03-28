@@ -18,7 +18,7 @@ var button = UUIHelpers.RegisterToolButton(
         avtiveKeys: new [] {InModHotKey} );
 ```
 #### How hotkeys work in the example above:
-- pressing the ActivationHotkey enables your mod.
+- pressing the ActivationHotkey enables your mod (your mod should not handle the hotkey anymore).
 - if your tool is active, UUI will prevent other mods from using their `activationKey` if it collides with your `InModHotKey`
 
 # Register Custom button:
