@@ -20,6 +20,7 @@ var button = UUIHelpers.RegisterToolButton(
 #### How hotkeys work in the example above:
 - pressing the ActivationHotkey enables your mod (your mod should not handle the hotkey anymore).
 - if your tool is active, UUI will prevent other mods from using their `activationKey` if it collides with your `InModHotKey`
+- in case hotkey was changed in UUI, don't forget to add the following line: [UIKeymappingsPanel.cs#L27](https://github.com/kianzarrin/UnifiedUI/blob/711478c88aea733d0d634e5a70cea9920ad1e0b3/ExampleMod/UIKeymappingsPanel.cs#L27)
 
 # Register Custom button:
 
