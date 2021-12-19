@@ -18,7 +18,7 @@ var button = UUIHelpers.RegisterToolButton(
 	tooltip: "some tooltip",
 	tool: mytool,
         icon: UUIHelpers.LoadTexture(iconPath),
-        hotkeys: new UUIHotKeys { ActicationKey = ModSettings.Hotkey });
+        hotkeys: new UUIHotKeys { ActivationKey= ModSettings.Hotkey });
 ```
 #### How hotkeys work in the example above:
 - pressing the ActivationHotkey enables your mod (your mod should not handle the hotkey anymore).
