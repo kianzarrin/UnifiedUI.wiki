@@ -37,7 +37,7 @@ var customButton = UUIHelpers.RegisterCustomButton(
         icon: UUIHelpers.LoadTexture(iconPath),
 	onToggle:(value)=> value ? MyWindow.Open() :  MyWindow.Close();
 	onToolChanged: null,
-        hotkeys: new UUIHotKeys { ActicationKey = ModSettings.Hotkey });
+        hotkeys: new UUIHotKeys { ActivationKey= ModSettings.Hotkey });
 
 MyWindow.Start() => customButton.IsActive = true;
 MyWindow.OnDestroy() => customButton.IsActive = false;
