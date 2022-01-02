@@ -47,20 +47,13 @@ MyWindow.OnDestroy() => customButton.IsActive = false;
 
 If you do not wish to register button and only wish to register hotkeys.
 ```cs
-Dictionary<SavedInputKey, bool> activeKeys = new Dictionary<SavedInputKey, bool>(){
-    {hotkey1,false}, // must be manually set to true when hotkey is active to prevent other mods from using this.
-    {hotkey2,false}, // must be manually set to true when hotkey is active to prevent other mods from using this.
+var activeKeys = new Dictionary<SavedInputKey, Func<bool>>(){
+    {hotkey1,()=>true}, 
+    {hotkey2,()=>true}, 
 }
 RegisterHotkeys(
             onToggle: ToggleMod,  
-            activationKey = new SavedInputKey(...), 
-            activeKeys = dict) {
-            if (!IsUUIEnabled()) return;
-            var Register = CreateDelegate<RegisterHotkeysHandler>(GetUUI(), "Register");
-            Register(
-                onToggle: onToggle,
-                activationKey: activationKey, // pressing the hotkey triggers on toggle (if there is not collision with another mod
-                activeKeys: activeKeys); // does nothing but prevent other mods from triggering the activation hotkey. 
-        }
+            activationKey: new SavedInputKey(...), 
+            activeKeys: activeKeys );
 ```
 
