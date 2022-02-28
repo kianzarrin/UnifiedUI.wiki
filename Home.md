@@ -1,14 +1,16 @@
+There are 3 sources of documentation: this wiki page, example mod, and xml file (see bellow).
+
 for external mods that want to register UUI buttons please look at the example mod: 
 https://github.com/kianzarrin/UnifiedUI/blob/master/ExampleMod/ExampleMod.cs#L79.
 
 please contact me on discord to ask about your specific use case.
 
-you can download the library from:
+you can download the library `UnifeidUIlib.dll` and its documentation `UnifedUILib.xml` from:
 - the steam WS mod page
 - the releases here on github
 - nuget: https://www.nuget.org/packages/UnifiedUILib
 
-apart from the example mod above and this wiki, each API method has been documented in `UnifiedUILib.dll`
+
 
 # Button sprites:
 
