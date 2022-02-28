@@ -3,6 +3,13 @@ https://github.com/kianzarrin/UnifiedUI/blob/master/ExampleMod/ExampleMod.cs#L79
 
 please contact me on discord to ask about your specific use case.
 
+you can download the library from:
+- the steam WS mod page
+- the releases here on github
+- nuget: https://www.nuget.org/packages/UnifiedUILib
+
+apart from the example mod above and this wiki, each method has been documented in `UnifiedUILib.dll`
+
 # Button sprites:
 
 Chamelon created some sprites for some mods in here (look for your own mod ID): https://github.com/kianzarrin/UnifiedUI/tree/master/UnifiedUIMod/Resources
