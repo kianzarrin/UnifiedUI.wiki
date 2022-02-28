@@ -12,9 +12,9 @@ you can download the library `UnifeidUIlib.dll` and its documentation `UnifedUIL
 
 
 
-# Button sprites:
+# Icon:
 
-Chamelon created some sprites for some mods in here (look for your own mod ID): https://github.com/kianzarrin/UnifiedUI/tree/master/UnifiedUIMod/Resources
+a 40x40 foreground icon texture with transparent background to blend into background texture such as Hovered, Pressed, and Normal.
 
 # Register tool button:
 
