@@ -8,7 +8,7 @@ you can download the library from:
 - the releases here on github
 - nuget: https://www.nuget.org/packages/UnifiedUILib
 
-apart from the example mod above and this wiki, each method has been documented in `UnifiedUILib.dll`
+apart from the example mod above and this wiki, each API method has been documented in `UnifiedUILib.dll`
 
 # Button sprites:
 
