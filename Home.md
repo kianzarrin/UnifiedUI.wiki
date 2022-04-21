@@ -1,7 +1,8 @@
 There are 3 sources of documentation: this wiki page, example mod, and xml file (see bellow).
 
 for external mods that want to register UUI buttons please look at the example mod: 
-https://github.com/kianzarrin/UnifiedUI/blob/master/ExampleMod/ExampleMod.cs#L79.
+https://github.com/kianzarrin/UnifiedUI/blob/master/ExampleMod/ExampleMod.cs#L79
+https://github.com/kianzarrin/UnifiedUI/blob/46588dce57bc45ac73602284a6441c375fa9bd50/ExampleMod/UIKeymappingsPanel.cs#L27
 
 please contact me on discord to ask about your specific use case.
 
@@ -9,7 +10,6 @@ you can download the library `UnifeidUIlib.dll` and its documentation `UnifedUIL
 - the steam WS mod page
 - the releases here on github
 - nuget: https://www.nuget.org/packages/UnifiedUILib
-
 
 
 # Icon:
@@ -33,6 +33,12 @@ var button = UUIHelpers.RegisterToolButton(
 - pressing the ActivationHotkey enables your mod (your mod should not handle the hotkey anymore).
 - if your tool is active, UUI will prevent other mods from using their `activationKey` if it collides with your `In tool HotKey`
 - HotKeys may be modified in UUI, so don't forget to add the following line: [UIKeymappingsPanel.cs:27](https://github.com/kianzarrin/UnifiedUI/blob/711478c88aea733d0d634e5a70cea9920ad1e0b3/ExampleMod/UIKeymappingsPanel.cs#L27)
+
+# update keybind 
+
+User may change keybind inside UUI settings to resolve hotkey conflict with another mod. Therefore your code needs to update the keybind text when this happens. use this code:
+https://github.com/kianzarrin/UnifiedUI/blob/46588dce57bc45ac73602284a6441c375fa9bd50/ExampleMod/UIKeymappingsPanel.cs#L27
+
 
 # Register Custom button:
 
@@ -60,7 +66,7 @@ var activeKeys = new Dictionary<SavedInputKey, Func<bool>>(){
     {hotkey1,()=>true}, 
     {hotkey2,()=>true}, 
 }
-RegisterHotkeys(
+UUIHelpers.RegisterHotkeys(
             onToggle: ToggleMod,  
             activationKey: new SavedInputKey(...), 
             activeKeys: activeKeys );
