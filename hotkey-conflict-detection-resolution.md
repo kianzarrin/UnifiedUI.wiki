@@ -1,4 +1,4 @@
-UUI tries to resolve or at least detect hot key conflicts between different mods. see https://github.com/kianzarrin/UnifiedUI/blob/master/UnifiedUILib/Helpers/UUIHotkeys.cs
+UUI tries to resolve or at least detect hot key conflicts between different mods. see [UUIHotkeys.cs](https://github.com/kianzarrin/UnifiedUI/blob/master/UnifiedUILib/Helpers/UUIHotkeys.cs)
 
 # Definitions
 ### activation hotkeys
