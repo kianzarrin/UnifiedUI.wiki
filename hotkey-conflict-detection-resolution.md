@@ -12,4 +12,4 @@ these hotkeys only work when your tool/mod is activated.
 This feature does not need UnifedUI mod. the stand alone library is enough.
 
 # Conflict detection
-if the [[activation hotkeys | hotkey-conflict-detection-resolution#activation-hotkeys]] of two different mods collide (are the same), then it cannot be resolved. Instead such hotkey collisions is listed in UnifiedUI options menu (user must subscribe to mod to see the options) and can be modified in the same place. if such hotkey is pressed only the first (depending on the load order) mod is activated.
+if the [[activation hotkeys | hotkey-conflict-detection-resolution#activation-hotkeys]] of two different mods collide (are the same), then it cannot be resolved. Instead such hotkey collisions are listed in UnifiedUI options menu (user must subscribe to mod to see the options) and can be modified in the same place. if such hotkey is pressed only the first (depending on the load order) mod is activated.
